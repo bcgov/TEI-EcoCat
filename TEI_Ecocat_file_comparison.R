@@ -47,19 +47,19 @@ library(stringr)
 #===========================================================================================
 ###Set working directory and output directory
 #===========================================================================================
-setwd("<shared_drive_path>")
+setwd("C:/Users/ALESJONE/OneDrive - Government of BC/Documents/Ecology Projects/TEI_Ecocat File comparison/outputs")
 
 #===========================================================================================
 ###Import data
 #===========================================================================================
 #Import TEI database summary
-TEIData <- read.csv("<shared_drive_path>/path_report_2026-10-01_1517.csv")
+TEIData <- read.csv("C:/Users/ALESJONE/OneDrive - Government of BC/Documents/Ecology Projects/TEI_Ecocat File comparison/inputs/path_report_2026-10-01_1517.csv")
 
 #View TEI database summary
 #TEIData %>% View('TEIData')
 
 #Import Ecocat database summary
-EcoCatData <- read.csv("<shared_drive_path>/Jul9Doc_Rep_AllBAPID.csv")
+EcoCatData <- read.csv("C:/Users/ALESJONE/OneDrive - Government of BC/Documents/Ecology Projects/TEI_Ecocat File comparison/inputs/Jul9Doc_Rep_AllBAPID.csv")
 
 #View Ecocat database summary
 #EcoCatData %>% View('EcoCatData')
@@ -446,7 +446,7 @@ EcoCat_BAPID_list %>% filter(grepl(",", BAPID_raw)) %>% distinct(BAPID_raw) #no 
 EcoCat_BAPID_summary <- EcoCatData %>% filter(!is.na(BAPID_raw), BAPID_raw != "") %>%
   group_by(BAPID_raw) %>% summarise(
     Report_Count = n_distinct(REPORT_ID),
-    REPORT_ID = paste(sort(unique(REPORT_ID)), collapse = ","),
+    REPORT_ID = paste(sort(unique(REPORT_ID)), collapse = ";"),
     ProjectTitle = paste(sort(unique(ProjectTitle)), collapse = "; "),
     UTM_EASTING = first(UTM_EASTING),
     UTM_NORTHING = first(UTM_NORTHING),
@@ -565,11 +565,11 @@ BAPID_inventory <- BAPID_inventory %>% select(BAPID, REPORT_ID, ProjectTitle, In
 #===========================================================================================
 #Summarize TEI Data
 tei_summary <- TEIData %>% group_by(FileName_Compare, FileSize_Bytes, FileType) %>%
-  summarise(FileName_TEI = first(FileName), BAPID_number_TEI = paste(unique(BAPID_number), collapse = ","), TEI_Count = n(), .groups = "drop")
+  summarise(FileName_TEI = first(FileName), BAPID_number_TEI = paste(unique(BAPID_number), collapse = ";"), TEI_Count = n(), .groups = "drop")
 
 #Summarize EcoCat Data
 EcoCat_summary <- EcoCatData %>% group_by(FileName_Compare, FileSize_Bytes, FileType) %>%
-  summarise(FileName_EcoCat = first(FileName), BAPID_number_Ecoct = paste(sort(unique(BAPID_raw)), collapse = ","), 
+  summarise(FileName_EcoCat = first(FileName), BAPID_number_Ecoct = paste(sort(unique(BAPID_raw)), collapse = ";"), 
             TITLE = first(TITLE), ProjectTitle = first(ProjectTitle), REPORT_ID = first(REPORT_ID), SHORT_DESCRIPTION = first(SHORT_DESCRIPTION), EcoCat_Count = n(), .groups = "drop")
 
 #Join the summaries of each dataset to compare
@@ -675,4 +675,5 @@ write.csv(BAPIDs_missing_distribution, file = "BAPIDs_missing_distribution.csv")
 
 #BAPIDs with empty distribution folders
 write.csv(Empty_Distribution_Folders, file = "Empty_distribution_folders.csv")
+
 
